@@ -3,62 +3,66 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O Esquilinho Aventureiro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#183b32">
+<title>Tico e a Grande Aventura</title>
 <style>
-:root{--brown:#59351f}
+:root{--ink:#49301f;--cream:#fff7df}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#172b25;font-family:Trebuchet MS,system-ui,sans-serif}
-body{display:flex;align-items:center;justify-content:center}
-#game-shell{width:min(100vw,1100px);height:min(100vh,720px);position:relative;overflow:hidden;background:#9bd9ed}
-canvas{width:100%;height:100%;display:block;touch-action:none}
-.hud{position:absolute;inset:0 0 auto;padding:12px;display:flex;justify-content:space-between;gap:7px;pointer-events:none}
-.panel{background:#fff8e8eF;border:3px solid #8a5937;border-radius:16px;padding:7px 10px;box-shadow:0 4px 0 #6b422b66;font-weight:900;font-size:clamp(11px,2vw,16px)}
-.hearts{color:#e84c59;letter-spacing:2px;font-size:22px}
-#level-label{text-align:center}
-.bag{display:flex;align-items:center;gap:6px}
-.bag b{color:#9b5b17;font-size:19px}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:15px;background:#183b2eb8}
-.modal{width:min(520px,94%);background:linear-gradient(160deg,#fff9e9,#ffe6ae);border:5px solid #865333;border-radius:25px;padding:25px;text-align:center;box-shadow:0 12px 0 #5b382a88}
-.modal h1{margin:0 0 10px;color:#6b3d20;font-size:clamp(27px,6vw,43px)}
-.modal p{line-height:1.5;font-size:15px}
-button{border:0;border-radius:15px;padding:13px 20px;background:linear-gradient(#ffcf5c,#f1a932);color:#553217;font-weight:1000;font-size:16px;box-shadow:0 5px 0 #b97526;cursor:pointer}
-#mobile-controls{position:absolute;inset:auto 0 12px;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none}
-.control-group{display:flex;gap:10px;pointer-events:auto}
-.ctrl{width:60px;height:60px;padding:0;border-radius:50%;font-size:25px;background:#fff6d9e8;border:3px solid #805235;touch-action:none}
-#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:#fff8e8;border:3px solid #895a37;padding:9px 15px;border-radius:16px;font-weight:900;opacity:0;pointer-events:none;white-space:nowrap}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17372e;font-family:Trebuchet MS,system-ui,sans-serif}
+body{display:grid;place-items:center}
+#shell{position:relative;width:min(100vw,calc(100dvh * 1.6),1200px);aspect-ratio:16/10;max-height:100dvh;overflow:hidden;background:#9bd7e8;box-shadow:0 16px 65px #071a14aa}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:clamp(7px,1.7vw,17px);pointer-events:none}
+.pill{background:#fff8e9ed;border:2px solid #855331;border-radius:15px;padding:7px 11px;color:var(--ink);font-weight:900;font-size:clamp(10px,1.7vw,16px);box-shadow:0 4px 0 #57351d55;line-height:1.25}
+.pill small{display:block;font-size:9px;letter-spacing:1px}
+#hearts{color:#e94c5a;font-size:clamp(15px,2.5vw,23px);letter-spacing:1px;white-space:nowrap}
+#level{text-align:center}
+#bag{white-space:nowrap}
+#bag strong{font-size:19px;color:#9b5b17}
+#overlay{position:absolute;inset:0;display:grid;place-items:center;padding:15px;background:#12352caa}
+.modal{width:min(510px,94%);padding:clamp(17px,3vw,30px);border:4px solid #80502e;border-radius:26px;background:linear-gradient(150deg,#fffbea,#ffe4a8);box-shadow:0 10px 0 #4c2e1f88;text-align:center;color:#56351f}
+.modal h1{font-size:clamp(26px,5vw,43px);line-height:1.05;margin:5px 0 10px}
+.modal p{font-size:clamp(12px,1.8vw,16px);line-height:1.5;margin:9px 0 15px}
+button{border:0;border-radius:14px;padding:13px 20px;background:linear-gradient(#ffdb70,#efa936);color:#593719;font-size:16px;font-weight:1000;box-shadow:0 5px 0 #ae7028;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #ae7028}
+#controls{position:absolute;bottom:clamp(8px,2vw,18px);left:0;right:0;display:flex;justify-content:space-between;padding:0 13px;pointer-events:none}
+.group{display:flex;gap:9px;pointer-events:auto}
+.ctrl{width:clamp(45px,7vw,66px);height:clamp(45px,7vw,66px);padding:0;border-radius:50%;font-size:23px;background:#fff8e4e8;border:2px solid #80502e;box-shadow:0 4px 0 #593719}
+#toast{position:absolute;top:19%;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:14px;border:2px solid #875632;background:#fff9e8;color:#593719;font-weight:900;font-size:clamp(11px,1.8vw,16px);opacity:0;transition:opacity .18s;white-space:nowrap;pointer-events:none}
+@media(orientation:portrait){#shell{width:min(100vw,calc(100dvh * 1.6));}}
 </style>
 </head>
 <body>
-<div id="game-shell">
-<canvas id="game" width="960" height="600"></canvas>
+<div id="shell">
+<canvas id="game" width="1280" height="800"></canvas>
 
 <div class="hud">
-<div class="panel">❤️ <span id="hearts" class="hearts">♥ ♥ ♥</span><br><small>VIDA</small></div>
-<div class="panel" id="level-label">🌲 FLORESTA ENCANTADA<br><small>FASE 1/3</small></div>
-<div class="panel bag">🎒 <b id="nut-count">0</b><small>/<span id="nut-total">0</span> NOZES</small></div>
+ <div class="pill">VIDAS <span id="hearts">♥ ♥ ♥</span></div>
+ <div class="pill" id="level">🌳 FLORESTA DOS SUSSURROS<small>FASE 1 DE 3</small></div>
+ <div class="pill" id="bag">🎒 <strong id="count">0</strong><small>NOZES: <span id="total">0</span></small></div>
 </div>
 
 <div id="toast"></div>
 
-<div id="mobile-controls">
-<div class="control-group">
-<button class="ctrl" id="left">◀</button>
-<button class="ctrl" id="right">▶</button>
-</div>
-<div class="control-group">
-<button class="ctrl" id="jump">⬆</button>
-</div>
+<div id="controls">
+ <div class="group">
+ <button class="ctrl" id="left">◀</button>
+ <button class="ctrl" id="right">▶</button>
+ </div>
+ <div class="group">
+ <button class="ctrl" id="jump">⬆</button>
+ </div>
 </div>
 
 <div id="overlay">
 <div class="modal">
-<div style="font-size:60px">🐿️🌰</div>
-<h1>O Esquilinho Aventureiro</h1>
-<p>Ajude Tico a atravessar a floresta, juntar nozes para sua sacolinha e escapar da raposa!</p>
-<p><b>Como jogar:</b> use ◀ ▶ para andar e ⬆ para pular. No computador, use as setas ou A/D e espaço.</p>
-<button id="start">COMEÇAR A AVENTURA!</button>
-<p><small>Junte as nozes, desvie dos perigos e chegue até a árvore dourada!</small></p>
+ <div style="font-size:64px">🐿️🌰</div>
+ <h1>Tico e a Grande Aventura</h1>
+ <p>Uma raposa está atrás do Tico! Ajude nosso esquilinho a explorar a floresta, recolher todas as nozes e encontrar a árvore mágica.</p>
+ <p><b>CONTROLES</b><br>◀ ▶ para andar · ⬆ para pular<br>No computador: setas ou A/D e espaço.</p>
+ <button id="start">COMEÇAR A AVENTURA</button>
+ <p><small>3 fases • nozes escondidas • obstáculos • 3 corações</small></p>
 </div>
 </div>
 </div>
@@ -67,545 +71,692 @@ button{border:0;border-radius:15px;padding:13px 20px;background:linear-gradient(
 (()=>{
 'use strict';
 
-const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d');
-const W=960,H=600,groundY=500,gravity=.62;
+const c=document.getElementById('game'),g=c.getContext('2d');
+const W=1280,H=800,G=665,GRAVITY=.68;
+const $=id=>document.getElementById(id);
 
 const ui={
-hearts:document.getElementById('hearts'),
-count:document.getElementById('nut-count'),
-total:document.getElementById('nut-total'),
-level:document.getElementById('level-label'),
-overlay:document.getElementById('overlay'),
-toast:document.getElementById('toast')
+overlay:$('overlay'),
+hearts:$('hearts'),
+count:$('count'),
+total:$('total'),
+level:$('level'),
+toast:$('toast')
 };
 
-let state='menu',level=0,score=0,lives=3;
-let camera=0,last=0,toastTimer=0,keys={},touch={left:false,right:false},invincible=0;
+let mode='menu',stage=0,score=0,lives=3;
+let camera=0,toastTime=0,invuln=0,last=0;
+let keys={},touch={left:false,right:false};
+let particles=[],shake=0;
 
-const squirrel={
-x:80,y:390,w:43,h:54,vx:0,vy:0,
-onGround:false,face:1,walk:0
+const hero={
+x:90,y:500,w:54,h:72,
+vx:0,vy:0,ground:false,face:1,anim:0
 };
 
-let nuts=[],platforms=[],hazards=[],particles=[];
-let fox={x:0,y:0,w:64,h:49};
-let exitX=0,worldWidth=2100;
+let nuts=[],platforms=[],traps=[];
+let world=3600,exit=0;
 
-const levels=[
+const fox={x:-180,y:G-65,w:90,h:65,anim:0};
+
+const maps=[
 {
-name:'FLORESTA ENCANTADA',
-width:2100,
-plats:[[270,430,125],[490,375,120],[735,425,140],[990,365,125],[1230,420,145],[1510,360,130],[1760,420,120]],
-nutXs:[210,320,540,650,790,1040,1150,1300,1550,1640,1810,1930],
-haz:[[420,484,40,16],[875,484,46,16],[1390,484,42,16],[1690,484,42,16]]
+name:'FLORESTA DOS SUSSURROS',
+length:3600,
+platforms:[
+[350,550,170],[650,465,150],[960,530,190],
+[1280,440,170],[1590,520,180],[1900,450,190],
+[2240,530,170],[2550,455,190],[2880,520,170],
+[3200,455,180]
+],
+nuts:[230,410,520,720,840,1030,1160,1350,1470,1660,1790,1980,2110,2310,2460,2650,2780,2980,3120,3310,3450],
+traps:[[570,645,65],[1100,645,75],[1770,645,70],[2400,645,80],[3040,645,75]]
 },
 {
 name:'PONTE DAS FOLHAS',
-width:2300,
-plats:[[230,410,120],[455,350,120],[690,400,140],[960,335,130],[1200,390,120],[1450,330,140],[1710,390,140],[1980,340,120]],
-nutXs:[170,275,500,610,740,1010,1110,1250,1500,1610,1780,1850,2040,2140],
-haz:[[370,484,45,16],[820,484,48,16],[1350,484,48,16],[1870,484,45,16]]
+length:4100,
+platforms:[
+[300,540,160],[590,445,170],[900,515,170],
+[1210,420,190],[1540,510,170],[1850,435,190],
+[2190,515,180],[2520,425,180],[2850,510,190],
+[3190,430,180],[3510,510,190],[3820,440,160]
+],
+nuts:[190,370,510,670,790,970,1100,1280,1430,1620,1740,1940,2070,2270,2400,2600,2730,2930,3070,3270,3400,3600,3740,3900],
+traps:[[500,645,70],[1050,645,75],[1690,645,75],[2320,645,75],[2980,645,75],[3650,645,75]]
 },
 {
 name:'VALE DA RAPOSA',
-width:2500,
-plats:[[250,415,120],[500,350,130],[760,405,120],[1000,335,130],[1260,400,130],[1530,340,130],[1800,400,130],[2070,330,130],[2290,410,100]],
-nutXs:[170,300,550,660,810,1050,1160,1320,1580,1680,1850,1940,2120,2200,2370],
-haz:[[400,484,48,16],[900,484,50,16],[1410,484,48,16],[1910,484,50,16],[2240,484,48,16]]
+length:4600,
+platforms:[
+[300,545,170],[610,445,170],[920,520,180],
+[1240,420,180],[1580,515,180],[1910,430,190],
+[2260,520,180],[2600,425,190],[2940,510,180],
+[3280,420,190],[3630,510,180],[3970,430,190],
+[4320,520,170]
+],
+nuts:[190,380,520,700,830,1000,1140,1320,1480,1680,1810,2000,2150,2350,2500,2700,2840,3030,3190,3380,3520,3710,3860,4050,4200,4400],
+traps:[[500,645,75],[1080,645,80],[1740,645,80],[2400,645,80],[3060,645,80],[3720,645,80],[4250,645,80]]
 }
 ];
 
-function platformYNear(x){
-let p=levels[level].plats.find(p=>x>=p[0]-35&&x<=p[0]+p[2]+35);
-return p?p[1]:groundY;
+function say(s){
+ui.toast.textContent=s;
+ui.toast.style.opacity=1;
+toastTime=110;
 }
 
-function updateHud(){
-ui.hearts.textContent='♥ '.repeat(lives).trim()||'—';
+function hud(){
+ui.hearts.textContent='♥ '.repeat(lives).trim();
 ui.count.textContent=score;
 ui.total.textContent=nuts.length;
-ui.level.innerHTML='🌲 '+levels[level].name+'<br><small>FASE '+(level+1)+'/3</small>';
+ui.level.innerHTML='🌳 '+maps[stage].name+
+'<small>FASE '+(stage+1)+' DE 3</small>';
 }
 
-function buildLevel(){
-const L=levels[level];
-worldWidth=L.width;
+function build(){
+const m=maps[stage];
+world=m.length;
+exit=world-125;
+
 platforms=[
-{x:0,y:groundY,w:worldWidth,h:100},
-...L.plats.map(p=>({x:p[0],y:p[1],w:p[2],h:18}))
+{x:0,y:G,w:world,h:150},
+...m.platforms.map(p=>({x:p[0],y:p[1],w:p[2],h:22}))
 ];
-nuts=L.nutXs.map((x,i)=>({
+
+nuts=m.nuts.map((x,i)=>({
 x,
-y:(i%3===1?platformYNear(x)-34:groundY-45-(i%2)*22),
-r:13,got:false,bob:Math.random()*6
+y:nearPlatform(x)-48-(i%3===0?15:0),
+got:false,
+bob:i*.7
 }));
-hazards=L.haz.map(a=>({x:a[0],y:a[1],w:a[2],h:a[3]}));
-exitX=worldWidth-100;
-squirrel.x=70;
-squirrel.y=390;
-squirrel.vx=0;
-squirrel.vy=0;
-squirrel.onGround=false;
-fox.x=-130;
-fox.y=groundY-50;
+
+traps=m.traps.map(t=>({
+x:t[0],y:t[1],w:t[2],h:23
+}));
+
+hero.x=90;
+hero.y=G-90;
+hero.vx=0;
+hero.vy=0;
+hero.ground=false;
+
+fox.x=-180;
 camera=0;
-invincible=0;
-updateHud();
+invuln=0;
+particles=[];
+hud();
 }
 
-function showToast(t){
-ui.toast.textContent=t;
-ui.toast.style.opacity=1;
-toastTimer=100;
+function nearPlatform(x){
+let p=maps[stage].platforms.find(p=>
+x>p[0]-25&&x<p[0]+p[2]+25
+);
+return p?p[1]:G;
 }
 
-function startGame(){
-level=0;
+function start(){
+stage=0;
 score=0;
 lives=3;
-buildLevel();
-state='play';
+build();
+mode='play';
 ui.overlay.style.display='none';
 }
 
-document.getElementById('start').onclick=startGame;
+$('start').onclick=start;
 
-function endScreen(title,msg,button){
-state='menu';
-ui.overlay.style.display='flex';
+function finish(win){
+mode='menu';
+ui.overlay.style.display='grid';
+
 ui.overlay.querySelector('.modal').innerHTML=`
-<div style="font-size:58px">${title==='VOCÊ CONSEGUIU!'?'🏆🐿️':'🐿️💚'}</div>
-<h1>${title}</h1>
-<p>${msg}</p>
-<p><b>Nozes guardadas: ${score}</b></p>
-<button id="again">${button}</button>`;
-document.getElementById('again').onclick=startGame;
+<div style="font-size:64px">${win?'🏆🐿️':'🌰🐿️'}</div>
+<h1>${win?'VOCÊ CONSEGUIU!':'FIM DE JOGO'}</h1>
+<p>${win?'Tico encontrou a Grande Árvore e salvou sua coleção de nozes!':'A raposa chegou pertinho! Tico pode tentar novamente e viver uma nova aventura.'}</p>
+<p><b>Nozes coletadas: ${score}</b></p>
+<button id="again">JOGAR NOVAMENTE</button>
+`;
+
+$('again').onclick=start;
 }
 
-function nextLevel(){
-if(level<2){
-level++;
-buildLevel();
-showToast('FASE '+(level+1)+'! Continue, Tico!');
+function next(){
+if(stage<2){
+stage++;
+build();
+say('FASE '+(stage+1)+'! A aventura continua!');
 }else{
-endScreen('VOCÊ CONSEGUIU!','Tico juntou as nozes e chegou em segurança à Grande Árvore. A floresta está salva!','JOGAR NOVAMENTE');
+finish(true);
 }
 }
 
 function hit(){
-if(invincible>0)return;
+if(invuln||mode!=='play')return;
+
 lives--;
-invincible=115;
-updateHud();
-showToast('Ops! Cuidado com os obstáculos!');
-squirrel.vx=-squirrel.face*4;
-squirrel.vy=-7;
+invuln=120;
+shake=13;
+hero.vy=-9;
+hero.vx=-hero.face*5;
+
+hud();
+say('Cuidado, Tico! ❤️');
+
 if(lives<=0){
-setTimeout(()=>endScreen('FIM DE JOGO','A raposa alcançou Tico desta vez. Cada tentativa deixa você melhor!','TENTAR DE NOVO'),450);
+setTimeout(()=>finish(false),500);
 }
 }
 
-function rects(a,b){
-return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function overlap(a,b){
+return a.x<b.x+b.w&&
+a.x+a.w>b.x&&
+a.y<b.y+b.h&&
+a.y+a.h>b.y;
 }
 
 function update(){
-if(state!=='play')return;
+if(mode!=='play')return;
 
 const left=keys.ArrowLeft||keys.a||touch.left;
 const right=keys.ArrowRight||keys.d||touch.right;
 
-squirrel.vx=left?-4.1:right?4.1:0;
-if(squirrel.vx)squirrel.face=Math.sign(squirrel.vx);
+hero.vx=left?-5.1:right?5.1:0;
+if(hero.vx)hero.face=Math.sign(hero.vx);
 
-if((keys.Space||keys.ArrowUp||keys.w)&&squirrel.onGround){
-squirrel.vy=-13.2;
-squirrel.onGround=false;
+if((keys.Space||keys.ArrowUp||keys.w)&&hero.ground){
+hero.vy=-16;
+hero.ground=false;
 }
 
-squirrel.vy=Math.min(squirrel.vy+gravity,15);
-squirrel.x+=squirrel.vx;
-squirrel.x=Math.max(0,Math.min(worldWidth-squirrel.w,squirrel.x));
+hero.vy=Math.min(hero.vy+GRAVITY,18);
 
-const oldY=squirrel.y;
-squirrel.y+=squirrel.vy;
-squirrel.onGround=false;
+const old=hero.y;
+
+hero.x=Math.max(0,Math.min(world-hero.w,hero.x+hero.vx));
+hero.y+=hero.vy;
+hero.ground=false;
 
 for(const p of platforms){
-if(squirrel.x+squirrel.w>p.x&&squirrel.x<p.x+p.w&&oldY+squirrel.h<=p.y+5&&squirrel.y+squirrel.h>=p.y&&squirrel.vy>=0){
-squirrel.y=p.y-squirrel.h;
-squirrel.vy=0;
-squirrel.onGround=true;
+if(hero.x+hero.w>p.x&&
+hero.x<p.x+p.w&&
+old+hero.h<=p.y+7&&
+hero.y+hero.h>=p.y&&
+hero.vy>=0){
+hero.y=p.y-hero.h;
+hero.vy=0;
+hero.ground=true;
 }
 }
 
-if(squirrel.y>H+50){
+if(hero.y>H+100){
 hit();
-squirrel.y=groundY-squirrel.h;
-squirrel.vy=0;
+hero.y=G-hero.h;
+hero.vy=0;
 }
 
-squirrel.walk+=Math.abs(squirrel.vx)*.12;
+hero.anim+=Math.abs(hero.vx)*.12;
 
 for(const n of nuts){
-n.bob+=.08;
-if(!n.got&&Math.hypot((squirrel.x+22)-n.x,(squirrel.y+25)-(n.y+Math.sin(n.bob)*4))<34){
+n.bob+=.07;
+
+if(!n.got&&Math.hypot(
+hero.x+hero.w/2-n.x,
+hero.y+hero.h/2-(n.y+Math.sin(n.bob)*5)
+)<43){
+
 n.got=true;
 score++;
-updateHud();
-showToast('🌰 Noz guardada na sacolinha!');
-for(let i=0;i<7;i++){
-particles.push({x:n.x,y:n.y,vx:(Math.random()-.5)*4,vy:-Math.random()*4,life:25});
+hud();
+say('🌰 Nozinha guardada!');
+
+for(let i=0;i<10;i++){
+particles.push({
+x:n.x,y:n.y,
+vx:(Math.random()-.5)*5,
+vy:-Math.random()*5,
+life:30
+});
 }
 }
 }
 
-for(const h of hazards){
-if(rects(squirrel,h))hit();
+for(const t of traps){
+if(overlap(hero,{
+x:t.x,y:t.y-13,w:t.w,h:t.h
+}))hit();
 }
 
-fox.x+=Math.min(.8,Math.max(.18,(squirrel.x-fox.x-130)*.001));
-fox.y=groundY-49+Math.sin(Date.now()/180)*3;
+fox.anim+=.08;
+fox.x+=Math.min(.95,Math.max(.12,
+(hero.x-fox.x-210)*.0008
+));
+fox.y=G-68+Math.sin(fox.anim)*4;
 
-if(fox.x+fox.w>squirrel.x+2&&fox.x<squirrel.x+squirrel.w&&squirrel.y+squirrel.h>groundY-60)hit();
+if(fox.x+fox.w>hero.x+8&&
+fox.x<hero.x+hero.w&&
+hero.y+hero.h>G-90)hit();
 
-if(invincible>0)invincible--;
+if(invuln>0)invuln--;
 
 particles=particles.filter(p=>p.life-->0);
+
 particles.forEach(p=>{
 p.x+=p.vx;
 p.y+=p.vy;
-p.vy+=.15;
+p.vy+=.17;
 });
 
-camera=Math.max(0,Math.min(worldWidth-W,squirrel.x-W*.38));
+camera+=(Math.max(0,Math.min(world-W,
+hero.x-W*.38))-camera)*.12;
 
-if(squirrel.x>exitX&&score>=nuts.length){
-nextLevel();
-}else if(squirrel.x>exitX&&score<nuts.length&&toastTimer===0){
-showToast('Pegue todas as nozes antes de seguir! 🌰');
+if(hero.x>exit&&score>=nuts.length){
+next();
+}else if(hero.x>exit&&score<nuts.length&&toastTime===0){
+say('Ainda faltam nozes! 🌰');
 }
 
-if(toastTimer>0&&--toastTimer===0)ui.toast.style.opacity=0;
+if(toastTime>0&&--toastTime===0){
+ui.toast.style.opacity=0;
+}
+
+if(shake>0)shake*=.82;
 }
 
 function rounded(x,y,w,h,r,color){
-ctx.fillStyle=color;
-ctx.beginPath();
-ctx.roundRect(x,y,w,h,r);
-ctx.fill();
+g.fillStyle=color;
+g.beginPath();
+g.roundRect(x,y,w,h,r);
+g.fill();
 }
 
-function drawBackground(){
-const sky=ctx.createLinearGradient(0,0,0,H);
-sky.addColorStop(0,'#78c9e7');
-sky.addColorStop(1,'#d6f0ce');
-ctx.fillStyle=sky;
-ctx.fillRect(0,0,W,H);
+function tree(x,y,s=1){
+g.save();
+g.translate(x,y);
+g.scale(s,s);
 
-ctx.fillStyle='#ffe99b';
-ctx.beginPath();
-ctx.arc(790,105,48,0,Math.PI*2);
-ctx.fill();
+g.fillStyle='#80502f';
+g.fillRect(-12,-95,24,100);
+
+for(const [a,b,r,col] of [
+[0,-135,58,'#32764b'],
+[-38,-100,43,'#438e51'],
+[38,-103,43,'#3c854b'],
+[0,-72,39,'#4b9956']
+]){
+g.fillStyle=col;
+g.beginPath();
+g.arc(a,b,r,0,Math.PI*2);
+g.fill();
+}
+
+g.restore();
+}
+
+function background(){
+let sky=g.createLinearGradient(0,0,0,H);
+
+sky.addColorStop(0,'#72c6e7');
+sky.addColorStop(.7,'#d5edc9');
+sky.addColorStop(1,'#e8edbd');
+
+g.fillStyle=sky;
+g.fillRect(0,0,W,H);
+
+g.fillStyle='#ffe79a';
+g.beginPath();
+g.arc(1050,130,58,0,Math.PI*2);
+g.fill();
+
+for(let i=0;i<8;i++){
+let x=((i*270-camera*.13)%(W+300)+W+300)%(W+300)-150;
+
+g.fillStyle=i%2?'#a0d1a0':'#82bd91';
+g.beginPath();
+g.moveTo(x,570);
+g.quadraticCurveTo(x+125,180,x+270,570);
+g.fill();
+}
 
 for(let i=0;i<7;i++){
-let x=((i*240-camera*.18)%(W+260)+W+260)%(W+260)-130;
-ctx.fillStyle=i%2?'#9ccf9d':'#80bd91';
-ctx.beginPath();
-ctx.moveTo(x,390);
-ctx.quadraticCurveTo(x+100,130,x+220,390);
-ctx.fill();
-}
+let x=((i*245-camera*.24)%(W+200)+W+200)%(W+200)-100;
+let y=100+(i%3)*65;
 
-for(let i=0;i<6;i++){
-let x=((i*230-camera*.3)%(W+200)+W+200)%(W+200)-100;
-let y=90+(i%3)*55;
-ctx.fillStyle='#ffffffb8';
-ctx.beginPath();
-ctx.arc(x,y,22,0,Math.PI*2);
-ctx.arc(x+25,y-9,28,0,Math.PI*2);
-ctx.arc(x+52,y,20,0,Math.PI*2);
-ctx.fill();
-}
-
-for(let i=0;i<13;i++){
-let x=((i*190-camera*.55)%(W+240)+W+240)%(W+240)-120;
-drawTree(x,groundY-8,.7+(i%3)*.12);
+g.fillStyle='#ffffffc9';
+g.beginPath();
+g.arc(x,y,24,0,7);
+g.arc(x+28,y-10,31,0,7);
+g.arc(x+60,y,23,0,7);
+g.fill();
 }
 }
 
-function drawTree(x,y,s=1){
-ctx.save();
-ctx.translate(x,y);
-ctx.scale(s,s);
-ctx.fillStyle='#805234';
-ctx.fillRect(-9,-75,18,78);
-ctx.fillStyle='#3d8550';
-for(let [a,b,r] of [[0,-105,42],[-25,-80,30],[25,-78,31],[0,-55,27]]){
-ctx.beginPath();
-ctx.arc(a,b,r,0,Math.PI*2);
-ctx.fill();
-}
-ctx.restore();
-}
+function squirrel(){
+g.save();
 
-function drawWorld(){
-ctx.save();
-ctx.translate(-camera,0);
+g.translate(hero.x+hero.w/2,hero.y+hero.h/2);
 
-ctx.fillStyle='#8a6039';
-ctx.fillRect(0,groundY,worldWidth,100);
-ctx.fillStyle='#5caa54';
-ctx.fillRect(0,groundY,worldWidth,13);
+if(hero.face<0)g.scale(-1,1);
 
-for(let x=0;x<worldWidth;x+=45){
-ctx.fillStyle='#6b9d48';
-ctx.beginPath();
-ctx.ellipse(x+10,groundY+20,7,3,-.4,0,Math.PI*2);
-ctx.fill();
-}
+const bob=hero.ground?Math.sin(hero.anim)*2:0;
+g.translate(0,bob);
 
-platforms.slice(1).forEach(p=>{
-rounded(p.x,p.y,p.w,p.h,8,'#8c5b32');
-rounded(p.x,p.y,p.w,7,5,'#64b85b');
-for(let x=p.x+15;x<p.x+p.w;x+=28){
-ctx.fillStyle='#b77a42';
-ctx.fillRect(x,p.y+9,12,3);
-}
-});
+// Cauda fofinha
+g.fillStyle='#a9572c';
+g.beginPath();
+g.moveTo(-12,17);
+g.bezierCurveTo(-78,28,-68,-55,-34,-57);
+g.bezierCurveTo(2,-60,14,-20,-12,17);
+g.fill();
 
-hazards.forEach(h=>{
-ctx.fillStyle='#68727a';
-for(let x=h.x;x<h.x+h.w;x+=13){
-ctx.beginPath();
-ctx.moveTo(x,h.y+h.h);
-ctx.lineTo(x+7,h.y-10);
-ctx.lineTo(x+14,h.y+h.h);
-ctx.fill();
-}
-ctx.fillStyle='#4e5a60';
-ctx.fillRect(h.x,h.y+h.h-3,h.w,4);
-});
-
-nuts.forEach(n=>{
-if(n.got)return;
-let y=n.y+Math.sin(n.bob)*4;
-ctx.save();
-ctx.translate(n.x,y);
-ctx.rotate(Math.sin(n.bob)*.12);
-ctx.fillStyle='#b66b2e';
-ctx.beginPath();
-ctx.ellipse(0,2,11,14,0,0,Math.PI*2);
-ctx.fill();
-ctx.strokeStyle='#78401f';
-ctx.lineWidth=2;
-ctx.beginPath();
-ctx.moveTo(0,-10);
-ctx.quadraticCurveTo(5,0,0,12);
-ctx.stroke();
-ctx.fillStyle='#558b43';
-ctx.beginPath();
-ctx.ellipse(4,-13,6,3,-.5,0,Math.PI*2);
-ctx.fill();
-ctx.restore();
-});
-
-drawTree(exitX+35,groundY+3,1.45);
-ctx.fillStyle='#ffe17a';
-ctx.font='bold 22px Trebuchet MS';
-ctx.textAlign='center';
-ctx.fillText('CHEGADA',exitX+35,groundY-125);
-
-drawFox();
-drawSquirrel();
-
-particles.forEach(p=>{
-ctx.fillStyle='#ffdf70';
-ctx.beginPath();
-ctx.arc(p.x,p.y,3,0,Math.PI*2);
-ctx.fill();
-});
-
-ctx.restore();
-}
-
-function drawSquirrel(){
-let x=squirrel.x,y=squirrel.y;
-ctx.save();
-ctx.translate(x+21,y+28);
-if(squirrel.face<0)ctx.scale(-1,1);
-
-// Cauda
-ctx.fillStyle='#b96832';
-ctx.beginPath();
-ctx.moveTo(-12,9);
-ctx.bezierCurveTo(-55,10,-45,-42,-18,-38);
-ctx.bezierCurveTo(3,-36,2,-9,-12,9);
-ctx.fill();
-
-ctx.fillStyle='#e9a15c';
-ctx.beginPath();
-ctx.ellipse(-26,-16,12,18,-.6,0,Math.PI*2);
-ctx.fill();
+g.fillStyle='#e9a66e';
+g.beginPath();
+g.ellipse(-43,-23,15,25,-.55,0,7);
+g.fill();
 
 // Corpo
-ctx.fillStyle='#bd713b';
-ctx.beginPath();
-ctx.ellipse(0,8,17,22,0,0,Math.PI*2);
-ctx.fill();
+g.fillStyle='#b96835';
+g.beginPath();
+g.ellipse(0,14,22,29,0,0,7);
+g.fill();
 
-ctx.fillStyle='#f5c28a';
-ctx.beginPath();
-ctx.ellipse(3,13,10,13,0,0,Math.PI*2);
-ctx.fill();
+// Barriguinha
+g.fillStyle='#f4c99a';
+g.beginPath();
+g.ellipse(5,19,13,20,0,0,7);
+g.fill();
 
 // Cabeça
-ctx.fillStyle='#c77b43';
-ctx.beginPath();
-ctx.arc(3,-15,19,0,Math.PI*2);
-ctx.fill();
+g.fillStyle='#c87943';
+g.beginPath();
+g.arc(4,-22,25,0,7);
+g.fill();
 
-ctx.beginPath();
-ctx.arc(-10,-30,8,0,Math.PI*2);
-ctx.arc(16,-30,8,0,Math.PI*2);
-ctx.fill();
+// Orelhas
+for(const x of [-14,21]){
+g.fillStyle='#b96835';
+g.beginPath();
+g.arc(x,-43,11,0,7);
+g.fill();
 
-ctx.fillStyle='#f4b5a0';
-ctx.beginPath();
-ctx.arc(-10,-30,4,0,Math.PI*2);
-ctx.arc(16,-30,4,0,Math.PI*2);
-ctx.fill();
-
-// Focinho e olhos
-ctx.fillStyle='#f7d4a7';
-ctx.beginPath();
-ctx.ellipse(12,-9,10,7,0,0,Math.PI*2);
-ctx.fill();
-
-ctx.fillStyle='#38271f';
-ctx.beginPath();
-ctx.arc(16,-12,3,0,Math.PI*2);
-ctx.fill();
-
-ctx.fillStyle='#2b211b';
-ctx.beginPath();
-ctx.arc(8,-19,2.5,0,Math.PI*2);
-ctx.fill();
-
-// Sacolinha
-rounded(-14,0,14,17,5,'#d9a64e');
-ctx.strokeStyle='#8b5a2c';
-ctx.lineWidth=2;
-ctx.strokeRect(-14,0,14,17);
-ctx.fillStyle='#f8d77d';
-ctx.font='10px sans-serif';
-ctx.fillText('🌰',-12,12);
-
-// Pés
-ctx.fillStyle='#7d4428';
-ctx.beginPath();
-ctx.ellipse(-7,27,8,4,0,0,Math.PI*2);
-ctx.ellipse(9,27,8,4,0,0,Math.PI*2);
-ctx.fill();
-
-ctx.restore();
+g.fillStyle='#f2b5a1';
+g.beginPath();
+g.arc(x,-43,5,0,7);
+g.fill();
 }
 
-function drawFox(){
-ctx.save();
-ctx.translate(fox.x,fox.y);
+// Focinho
+g.fillStyle='#f8d9b1';
+g.beginPath();
+g.ellipse(17,-13,13,9,0,0,7);
+g.fill();
 
-ctx.fillStyle='#d87535';
-ctx.beginPath();
-ctx.ellipse(31,29,30,19,0,0,Math.PI*2);
-ctx.fill();
+// Olhos e nariz
+g.fillStyle='#302018';
+g.beginPath();
+g.arc(13,-27,3.2,0,7);
+g.arc(28,-15,3.5,0,7);
+g.fill();
 
-ctx.fillStyle='#f1a65f';
-ctx.beginPath();
-ctx.moveTo(5,27);
-ctx.quadraticCurveTo(-24,5,-18,34);
-ctx.quadraticCurveTo(-5,48,12,37);
-ctx.fill();
+// Cachecol
+g.fillStyle='#65a9a0';
+g.beginPath();
+g.ellipse(1,1,18,6,0,0,7);
+g.fill();
 
-ctx.fillStyle='#d87535';
-ctx.beginPath();
-ctx.arc(47,15,17,0,Math.PI*2);
-ctx.fill();
+g.beginPath();
+g.moveTo(9,2);
+g.lineTo(24,18);
+g.lineTo(12,15);
+g.fill();
 
-ctx.beginPath();
-ctx.moveTo(35,4);
-ctx.lineTo(36,-12);
-ctx.lineTo(48,1);
-ctx.fill();
+// Mochilinha
+rounded(-22,3,15,23,5,'#d69a42');
 
-ctx.beginPath();
-ctx.moveTo(51,0);
-ctx.lineTo(64,-10);
-ctx.lineTo(62,9);
-ctx.fill();
+g.strokeStyle='#87532d';
+g.lineWidth=2;
+g.strokeRect(-22,3,15,23);
 
-ctx.fillStyle='#fff0d5';
-ctx.beginPath();
-ctx.ellipse(57,21,10,7,0,0,Math.PI*2);
-ctx.fill();
+g.fillStyle='#ffe4a1';
+g.beginPath();
+g.arc(-14,14,4,0,7);
+g.fill();
 
-ctx.fillStyle='#2c211c';
-ctx.beginPath();
-ctx.arc(53,12,2.5,0,Math.PI*2);
-ctx.arc(65,20,3,0,Math.PI*2);
-ctx.fill();
+// Patinhas
+g.fillStyle='#774126';
+g.beginPath();
+g.ellipse(-9,40,10,5,0,0,7);
+g.ellipse(12,40,10,5,0,0,7);
+g.fill();
 
-ctx.restore();
+g.restore();
+}
+
+function foxDraw(){
+g.save();
+g.translate(fox.x,fox.y);
+
+// Corpo
+g.fillStyle='#c9632f';
+g.beginPath();
+g.ellipse(43,43,39,23,0,0,7);
+g.fill();
+
+// Cauda
+g.fillStyle='#f6e4c6';
+g.beginPath();
+g.moveTo(15,40);
+g.quadraticCurveTo(-28,5,-20,48);
+g.quadraticCurveTo(-4,65,19,52);
+g.fill();
+
+// Cabeça
+g.fillStyle='#db783a';
+g.beginPath();
+g.arc(65,20,23,0,7);
+g.fill();
+
+// Orelhas
+g.beginPath();
+g.moveTo(48,5);
+g.lineTo(46,-17);
+g.lineTo(63,1);
+g.fill();
+
+g.beginPath();
+g.moveTo(70,0);
+g.lineTo(91,-13);
+g.lineTo(86,12);
+g.fill();
+
+// Focinho
+g.fillStyle='#f6e8d1';
+g.beginPath();
+g.ellipse(79,28,14,9,0,0,7);
+g.fill();
+
+// Olhos e nariz
+g.fillStyle='#291d18';
+g.beginPath();
+g.arc(69,15,3,0,7);
+g.arc(91,27,3.5,0,7);
+g.fill();
+
+g.restore();
+}
+
+function worldDraw(){
+g.save();
+g.translate(-camera,0);
+
+// Chão
+g.fillStyle='#855b38';
+g.fillRect(0,G,world,140);
+
+g.fillStyle='#55a64e';
+g.fillRect(0,G,world,17);
+
+for(let x=0;x<world;x+=38){
+g.fillStyle='#78bb5b';
+g.beginPath();
+g.ellipse(x+10,G+22,9,4,-.4,0,7);
+g.fill();
+}
+
+// Plataformas
+platforms.slice(1).forEach(p=>{
+rounded(p.x,p.y,p.w,p.h,10,'#85522f');
+rounded(p.x,p.y,p.w,9,7,'#62b95a');
+
+for(let x=p.x+18;x<p.x+p.w;x+=36){
+g.fillStyle='#a96d3c';
+g.fillRect(x,p.y+12,16,4);
+}
+});
+
+// Espinhos
+traps.forEach(t=>{
+g.fillStyle='#657078';
+
+for(let x=t.x;x<t.x+t.w;x+=17){
+g.beginPath();
+g.moveTo(x,t.y+10);
+g.lineTo(x+9,t.y-12);
+g.lineTo(x+18,t.y+10);
+g.fill();
+}
+});
+
+// Nozes
+nuts.forEach(n=>{
+if(n.got)return;
+
+g.save();
+g.translate(n.x,n.y+Math.sin(n.bob)*5);
+g.rotate(Math.sin(n.bob)*.13);
+
+g.fillStyle='#a85e29';
+g.beginPath();
+g.ellipse(0,0,13,17,0,0,7);
+g.fill();
+
+g.strokeStyle='#6e3b20';
+g.lineWidth=2;
+g.beginPath();
+g.moveTo(0,-13);
+g.quadraticCurveTo(5,0,0,14);
+g.stroke();
+
+g.fillStyle='#5d9948';
+g.beginPath();
+g.ellipse(6,-17,7,4,-.5,0,7);
+g.fill();
+
+g.restore();
+});
+
+// Árvore de chegada
+tree(exit+55,G+10,1.8);
+
+g.fillStyle='#fff0a0';
+g.font='bold 25px Trebuchet MS';
+g.textAlign='center';
+g.fillText('ÁRVORE MÁGICA',exit+55,G-165);
+
+foxDraw();
+
+if(!(invuln&&Math.floor(invuln/7)%2===0)){
+squirrel();
+}
+
+// Partículas
+particles.forEach(p=>{
+g.fillStyle='#ffdb69';
+g.beginPath();
+g.arc(p.x,p.y,4,0,7);
+g.fill();
+});
+
+g.restore();
 }
 
 function draw(){
-ctx.clearRect(0,0,W,H);
-drawBackground();
-drawWorld();
+g.clearRect(0,0,W,H);
+background();
+
+g.save();
+
+if(shake>1){
+g.translate(
+(Math.random()-.5)*shake,
+(Math.random()-.5)*shake
+);
+}
+
+worldDraw();
+g.restore();
 }
 
 function loop(t){
-let dt=Math.min(2,(t-last)/16.67||1);
+const dt=Math.min(2,(t-last)/16.67||1);
 last=t;
+
 for(let i=0;i<dt;i++)update();
+
 draw();
 requestAnimationFrame(loop);
 }
 
-window.addEventListener('keydown',e=>{
-if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();
-keys[e.key===' '?'Space':e.key]=true;
-if(e.key===' '||e.key==='ArrowUp')keys.Space=true;
-});
-
-window.addEventListener('keyup',e=>{
-keys[e.key===' '?'Space':e.key]=false;
-if(e.key===' '||e.key==='ArrowUp')keys.Space=false;
-});
-
-function bindHold(id,prop){
-const el=document.getElementById(id);
-const on=e=>{e.preventDefault();touch[prop]=true;};
-const off=e=>{e.preventDefault();touch[prop]=false;};
-el.addEventListener('pointerdown',on);
-['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,off));
+addEventListener('keydown',e=>{
+if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key)){
+e.preventDefault();
 }
 
-bindHold('left','left');
-bindHold('right','right');
+keys[e.key===' '?'Space':e.key]=true;
 
-const jump=document.getElementById('jump');
-jump.addEventListener('pointerdown',e=>{
+if(e.key===' '||e.key==='ArrowUp'){
+keys.Space=true;
+}
+});
+
+addEventListener('keyup',e=>{
+keys[e.key===' '?'Space':e.key]=false;
+
+if(e.key===' '||e.key==='ArrowUp'){
+keys.Space=false;
+}
+});
+
+function hold(id,prop){
+const el=$(id);
+
+el.addEventListener('pointerdown',e=>{
+e.preventDefault();
+touch[prop]=true;
+});
+
+['pointerup','pointercancel','pointerleave'].forEach(ev=>{
+el.addEventListener(ev,e=>{
+e.preventDefault();
+touch[prop]=false;
+});
+});
+}
+
+hold('left','left');
+hold('right','right');
+
+$('jump').addEventListener('pointerdown',e=>{
 e.preventDefault();
 keys.Space=true;
 });
 
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>{
-jump.addEventListener(ev,()=>keys.Space=false);
+$('jump').addEventListener(ev,()=>{
+keys.Space=false;
+});
 });
 
-buildLevel();
+build();
 requestAnimationFrame(loop);
 
 })();
